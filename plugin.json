@@ -1,0 +1,16 @@
+{
+    "slug": "highlight",
+    "name": "Code Highlight",
+    "version": "1.0.0",
+    "requires": {
+        "xepress": ">=0.3.0",
+        "php": ">=8.2"
+    },
+    "author": "xepress",
+    "homepage": "https://github.com/acidtumbleweed/xepress-highlight",
+    "description": "Share code in articles and pages: the editor's { } button adds a code block (language, file name, line numbers, marked lines), and the site shows it highlighted with Copy and Download buttons. 24 languages, phpxe templates included; highlighted on the server, no scripts to load.",
+    "main": "Xepress\\Plugins\\Highlight\\Highlight",
+    "autoload": {
+        "Xepress\\Plugins\\Highlight\\": "src/"
+    }
+}

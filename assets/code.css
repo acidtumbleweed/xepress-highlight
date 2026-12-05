@@ -1,0 +1,206 @@
+/* Code Highlight: framed, highlighted code blocks (CodeBlocks::Render). Colours are variables, so a theme can
+   change them: .xp-code { --xp-code-bg: …; } */
+
+.xp-code {
+    --xp-code-bg: #f6f8fa;
+    --xp-code-fg: #1f2328;
+    --xp-code-head: #eaeef2;
+    --xp-code-border: #d0d7de;
+    --xp-code-muted: #59636e;
+    --xp-code-mark: rgba(255, 213, 79, .28);
+    --xp-code-mark-edge: #d4a72c;
+    --t-k: #cf222e; --t-b: #0550ae; --t-t: #953800; --t-f: #6639ba; --t-v: #953800; --t-s: #0a3069;
+    --t-n: #0550ae; --t-c: #6e7781; --t-o: #cf222e; --t-p: #1f2328; --t-a: #0550ae; --t-g: #116329;
+    --t-m: #8250df; --t-h: #0550ae; --t-i: #116329; --t-i-bg: #dafbe1; --t-d: #82071e; --t-d-bg: #ffebe9; --t-r: #116329;
+
+    margin: 1.25em 0;
+    padding: 0;
+    border: 1px solid var(--xp-code-border);
+    border-radius: 8px;
+    background: var(--xp-code-bg);
+    color: var(--xp-code-fg);
+    overflow: hidden;
+    text-align: left;
+    font-size: .875rem;
+}
+
+.xp-code-theme-dark {
+    --xp-code-bg: #1e2128;
+    --xp-code-fg: #d7dae0;
+    --xp-code-head: #272b33;
+    --xp-code-border: #3a3f4b;
+    --xp-code-muted: #9aa1ad;
+    --xp-code-mark: rgba(229, 192, 123, .16);
+    --xp-code-mark-edge: #e5c07b;
+    --t-k: #c678dd; --t-b: #d19a66; --t-t: #e5c07b; --t-f: #61afef; --t-v: #e06c75; --t-s: #98c379;
+    --t-n: #d19a66; --t-c: #7f848e; --t-o: #56b6c2; --t-p: #abb2bf; --t-a: #d19a66; --t-g: #e06c75;
+    --t-m: #c678dd; --t-h: #61afef; --t-i: #98c379; --t-i-bg: rgba(152, 195, 121, .14); --t-d: #e06c75; --t-d-bg: rgba(224, 108, 117, .14); --t-r: #56b6c2;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .xp-code-theme-auto {
+        --xp-code-bg: #1e2128;
+        --xp-code-fg: #d7dae0;
+        --xp-code-head: #272b33;
+        --xp-code-border: #3a3f4b;
+        --xp-code-muted: #9aa1ad;
+        --xp-code-mark: rgba(229, 192, 123, .16);
+        --xp-code-mark-edge: #e5c07b;
+        --t-k: #c678dd; --t-b: #d19a66; --t-t: #e5c07b; --t-f: #61afef; --t-v: #e06c75; --t-s: #98c379;
+        --t-n: #d19a66; --t-c: #7f848e; --t-o: #56b6c2; --t-p: #abb2bf; --t-a: #d19a66; --t-g: #e06c75;
+        --t-m: #c678dd; --t-h: #61afef; --t-i: #98c379; --t-i-bg: rgba(152, 195, 121, .14); --t-d: #e06c75; --t-d-bg: rgba(224, 108, 117, .14); --t-r: #56b6c2;
+    }
+}
+:root[data-theme="dark"] .xp-code-theme-auto {
+    --xp-code-bg: #1e2128;
+    --xp-code-fg: #d7dae0;
+    --xp-code-head: #272b33;
+    --xp-code-border: #3a3f4b;
+    --xp-code-muted: #9aa1ad;
+    --xp-code-mark: rgba(229, 192, 123, .16);
+    --xp-code-mark-edge: #e5c07b;
+    --t-k: #c678dd; --t-b: #d19a66; --t-t: #e5c07b; --t-f: #61afef; --t-v: #e06c75; --t-s: #98c379;
+    --t-n: #d19a66; --t-c: #7f848e; --t-o: #56b6c2; --t-p: #abb2bf; --t-a: #d19a66; --t-g: #e06c75;
+    --t-m: #c678dd; --t-h: #61afef; --t-i: #98c379; --t-i-bg: rgba(152, 195, 121, .14); --t-d: #e06c75; --t-d-bg: rgba(224, 108, 117, .14); --t-r: #56b6c2;
+}
+
+/* The head: file name, language, link, buttons. */
+.xp-code .xp-code-head {
+    display: flex;
+    align-items: center;
+    gap: .75em;
+    min-height: 2.25em;
+    margin: 0;
+    padding: .3em .5em .3em .9em;
+    border-bottom: 1px solid var(--xp-code-border);
+    background: var(--xp-code-head);
+    color: var(--xp-code-muted);
+    font: 500 .8rem/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.xp-code .xp-code-name {
+    color: var(--xp-code-fg);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    direction: rtl;          /* a long path keeps its end: …/pages/home.html */
+    text-align: left;
+}
+.xp-code .xp-code-lang { flex-shrink: 0; white-space: nowrap; }
+.xp-code .xp-code-tools { flex-shrink: 0; }
+.xp-code .xp-code-tools { display: flex; align-items: center; gap: .25em; margin-left: auto; }
+.xp-code .xp-code-link,
+.xp-code .xp-code-tools button {
+    padding: .2em .6em;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--xp-code-muted);
+    font: inherit;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+}
+.xp-code .xp-code-link { opacity: 0; }
+.xp-code:hover .xp-code-link,
+.xp-code .xp-code-link:focus-visible { opacity: 1; }
+.xp-code .xp-code-link:hover,
+.xp-code .xp-code-tools button:hover,
+.xp-code .xp-code-tools button:focus-visible {
+    border-color: var(--xp-code-border);
+    background: var(--xp-code-bg);
+    color: var(--xp-code-fg);
+}
+.xp-code .xp-code-tools button.is-done { color: var(--t-i); border-color: var(--t-i); }
+.xp-code .xp-code-tools [hidden] { display: none; }
+
+/* The code. */
+.xp-code pre {
+    margin: 0;
+    padding: .85em 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    overflow-x: auto;
+    font-size: inherit;
+    line-height: 1.6;
+    tab-size: 4;
+}
+.xp-code pre code {
+    display: block;
+    min-width: max-content;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: inherit;
+    white-space: pre;
+    counter-reset: xp-line;
+}
+.xp-code .xp-line {
+    /* Inline blocks with the newlines between them: full-width marks, and copying gives the code exactly. */
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    vertical-align: top;
+    padding: 0 1em;
+    min-height: 1.6em;
+    border-left: 3px solid transparent;
+}
+.xp-code .xp-line.is-marked {
+    background: var(--xp-code-mark);
+    border-left-color: var(--xp-code-mark-edge);
+}
+.xp-code.is-numbered .xp-line { padding-left: 0; }
+.xp-code.is-numbered .xp-line::before {
+    counter-increment: xp-line;
+    content: counter(xp-line);
+    display: inline-block;
+    width: 3.2em;
+    margin-right: 1em;
+    padding-right: .8em;
+    border-right: 1px solid var(--xp-code-border);
+    color: var(--xp-code-muted);
+    text-align: right;
+    opacity: .75;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.xp-code.is-wrapped pre code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.xp-code.is-wrapped.is-numbered .xp-line { padding-left: 4.4em; text-indent: -4.4em; }
+.xp-code.is-wrapped.is-numbered .xp-line::before { text-indent: 0; }
+
+/* Tokens (Lexer). */
+.xp-code .t-k { color: var(--t-k); }
+.xp-code .t-b { color: var(--t-b); }
+.xp-code .t-t { color: var(--t-t); }
+.xp-code .t-f { color: var(--t-f); }
+.xp-code .t-v { color: var(--t-v); }
+.xp-code .t-s { color: var(--t-s); }
+.xp-code .t-n { color: var(--t-n); }
+.xp-code .t-c { color: var(--t-c); font-style: italic; }
+.xp-code .t-o { color: var(--t-o); }
+.xp-code .t-p { color: var(--t-p); }
+.xp-code .t-a { color: var(--t-a); }
+.xp-code .t-g { color: var(--t-g); }
+.xp-code .t-m { color: var(--t-m); }
+.xp-code .t-h { color: var(--t-h); font-weight: 700; }
+.xp-code .t-r { color: var(--t-r); }
+.xp-code .t-i { color: var(--t-i); }
+.xp-code .t-d { color: var(--t-d); }
+.xp-code .xp-line:has(> .t-i:first-child) { background: var(--t-i-bg); }
+.xp-code .xp-line:has(> .t-d:first-child) { background: var(--t-d-bg); }
+.xp-code.xp-code-lang-phpxe .t-v { font-weight: 600; }
+
+@media print {
+    .xp-code .xp-code-tools { display: none; }
+    .xp-code pre code { white-space: pre-wrap; min-width: 0; }
+}
+
+/* Phones: the file name says enough; its language makes room for it. */
+@media (max-width: 600px) {
+    .xp-code .xp-code-name + .xp-code-lang { display: none; }
+}

@@ -1,0 +1,49 @@
+/* Code Highlight in the editor: code blocks while writing, and the { } dialog. */
+
+.jodit-wysiwyg pre,
+.jodit-container pre {
+    position: relative;
+    padding: .8em 1em;
+    border: 1px solid var(--bulma-border, #d0d7de);
+    border-radius: 8px;
+    background: var(--bulma-scheme-main-bis, #f6f8fa);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .85rem;
+    line-height: 1.55;
+    white-space: pre;
+    overflow-x: auto;
+    tab-size: 4;
+    cursor: text;
+}
+.jodit-wysiwyg pre code { background: transparent; padding: 0; font: inherit; color: inherit; }
+.jodit-wysiwyg pre[data-xp-code-label] { padding-top: 2.1em; }
+.jodit-wysiwyg pre[data-xp-code-label]::before {
+    content: attr(data-xp-code-label);
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: .25em 1em;
+    border-bottom: 1px solid var(--bulma-border, #d0d7de);
+    color: var(--xp-muted, #59636e);
+    font: 500 .75rem/1.5 ui-sans-serif, system-ui, sans-serif;
+    pointer-events: none;
+}
+
+.xp-code-dialog .modal-card { width: min(1000px, 96vw); }
+.xp-code-dialog .xp-code-input {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .85rem;
+    line-height: 1.5;
+    white-space: pre;
+    overflow-wrap: normal;
+    overflow-x: auto;
+    tab-size: 4;
+    min-height: 12em;
+}
+.xp-code-dialog .xp-code-options { display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1.5em; }
+.xp-code-dialog .xp-code-options label { display: inline-flex; align-items: center; gap: .4em; white-space: nowrap; }
+.xp-code-dialog .xp-code-options label[hidden] { display: none; }
+.xp-code-dialog #xp-code-start { width: 6em; }
+.xp-code-dialog #xp-code-marks { width: 9em; }
+.xp-code-dialog .xp-code-preview { max-height: 22em; overflow: auto; }
+.xp-code-dialog .xp-code-preview .xp-code { margin: 0; }
+.xp-code-dialog .modal-card-foot { display: flex; }
